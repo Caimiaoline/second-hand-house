@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.grp.sptv.mapper.NewsMapper">
+
+    <!-- 查询新闻及其情感趋势数据 -->
+    <select id="getNewsWithTrends" resultMap="NewsResultMap">
+        SELECT n.*, st.id AS trend_id, st.time AS trend_time, st.sentiment_score
+        FROM news n
+                 LEFT JOIN sentiment_trend st ON n.id = st.news_id
+        WHERE n.id = #{id}
+        ORDER BY st.time ASC
+    </select>
+    <!-- 查询所有新闻及其情感趋势数据 -->
+    <select id="getAllNewsWithTrends" resultMap="NewsResultMap">
+        SELECT n.*, st.id AS trend_id, st.time AS trend_time, st.sentiment_score
+        FROM news n
+                 LEFT JOIN sentiment_trend st ON n.id = st.news_id
+        ORDER BY n.id ASC, st.time ASC
+    </select>
+    <!-- 结果映射 -->
+    <resultMap id="NewsResultMap" type="News">
+        <id property="id" column="id" />
+        <result property="heat" column="heat" />
+        <result property="content" column="content" />
+        <result property="keywords" column="keywords" />
+        <result property="time" column="time" />
+        <result property="predictedSentiment" column="predicted_sentiment" />
+        <collection property="sentimentTrends" ofType="SentimentTrend">
+            <id property="id" column="trend_id" />
+            <result property="time" column="trend_time" />
+            <result property="sentimentScore" column="sentiment_score" />
+            <result property="newsId" column="news_id" />
+        </collection>
+    </resultMap>
+</mapper>

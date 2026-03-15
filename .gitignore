@@ -1,0 +1,48 @@
+# 初始化 git 仓库
+cd C:\Users\xiong\Desktop\xjtuse\项目&实训\second-hand-home-data-analysis01-master
+git init
+
+# 安装 Git LFS (如果未安装)
+git lfs install
+
+# 跟踪大文件 (CSV 文件和模型文件)
+git lfs track "*.csv"
+git lfs track "*.pkl"
+git lfs track "*.h5"
+git lfs track "*.rar"
+
+# 创建 .gitattributes 文件 (LFS 配置会自动生成)
+
+# 添加所有文件
+git add .
+
+# 提交
+git commit -m "Initial commit: second hand home data analysis project"
+
+# 添加远程仓库 (替换为你的 GitHub 仓库 URL)
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+
+# 推送
+git push -u origin main
+# Build and Release Folders
+bin-debug/
+bin-release/
+[Oo]bj/
+[Bb]in/
+
+# Other files and folders
+.settings/
+
+# Executables
+*.swf
+*.air
+*.ipa
+*.apk
+*.idea
+
+# Python Bytecode Cache  
+__pycache__/
+
+# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
+# should NOT be excluded as they contain compiler settings and other important
+# information for Eclipse / Flash Builder.

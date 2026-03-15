@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.grp.sptv.mapper.HouseMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.grp.sptv.model.Houses">
+        <id column="idhouse" property="idhouse" />
+        <result column="price" property="price" />
+        <result column="position" property="position" />
+        <result column="time" property="time" />
+        <result column="hux" property="hux" />
+        <result column="area" property="area" />
+        <result column="towards" property="towards" />
+        <result column="fitment" property="fitment" />
+        <result column="floor" property="floor" />
+        <result column="year" property="year" />
+        <result column="type1" property="type1" />
+        <result column="type2" property="type2" />
+        <result column="LLID" property="llid" />
+        <result column="PDID" property="pdid" />
+    </resultMap>
+</mapper>

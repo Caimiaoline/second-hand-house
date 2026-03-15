@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.grp.sptv.mapper.HomeMapper">
+    <select id="getProvince" resultType="java.lang.String">
+        SELECT DISTINCT province
+        FROM test3.pd;
+    </select>
+    <select id="getDistrict" resultType="java.lang.String">
+        SELECT DISTINCT district
+        FROM test3.pd
+        where province=#{province}
+    </select>
+    <select id="getPosition" resultType="java.lang.String">
+        SELECT DISTINCT position
+        FROM test3.house
+    </select>
+    <select id="getHux" resultType="java.lang.String">
+        SELECT DISTINCT hux
+        FROM test3.house
+    </select>
+    <select id="getFitment" resultType="java.lang.String">
+        SELECT DISTINCT fitment
+        FROM test3.house
+    </select>
+    <select id="getType1" resultType="java.lang.String">
+        SELECT DISTINCT type1
+        FROM test3.house
+    </select>
+    <select id="getYear" resultType="java.lang.String">
+        SELECT DISTINCT year
+        FROM test3.house
+        ORDER by year
+    </select>
+    <resultMap id="searchMap" type="com.grp.sptv.model.home.House">
+        <result column="price" property="price" />
+        <result column="position" property="position" />
+        <result column="time" property="time" />
+        <result column="hux" property="hux" />
+        <result column="area" property="area" />
+        <result column="towards" property="towards" />
+        <result column="fitment" property="fitment" />
+        <result column="year" property="year" />
+        <result column="type1" property="type1" />
+        <result column="type2" property="type2" />
+        <result column="province" property="province" />
+        <result column="district" property="district" />
+    </resultMap>
+    <select id="search" resultMap="searchMap">
+        SELECT DISTINCT
+        h.price,
+        p.province,
+        p.district,
+        h.position,
+        h.time,
+        h.hux,
+        h.area,
+        h.towards,
+        h.fitment,
+        h.year,
+        h.type1,
+        h.type2
+
+        FROM
+        test3.house h
+        LEFT OUTER JOIN
+        test3.pd p ON h.PDID = p.PDID
+        WHERE
+        (#{searchParams.province} IS NULL OR p.province = #{searchParams.province})
+        AND (#{searchParams.district} IS NULL OR p.district = #{searchParams.district})
+        AND (#{searchParams.hux} IS NULL OR h.hux = #{searchParams.hux})
+        AND (#{searchParams.fitment} IS NULL OR h.fitment = #{searchParams.fitment})
+        AND (#{searchParams.type1} IS NULL OR h.type1 = #{searchParams.type1})
+        AND (#{searchParams.year} IS NULL OR h.year = #{searchParams.year})
+        AND (#{searchParams.minPrice} IS NULL OR h.price >= #{searchParams.minPrice})
+        AND (#{searchParams.maxPrice} IS NULL OR #{searchParams.maxPrice} >= h.price)
+        AND (#{searchParams.minArea} IS NULL OR h.area >= #{searchParams.minArea})
+        AND (#{searchParams.maxArea} IS NULL OR #{searchParams.maxArea} >= h.area)
+    </select>
+</mapper>

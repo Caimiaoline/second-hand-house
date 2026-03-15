@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.grp.sptv.mapper.UserMapper">
+
+    <insert id="insertUser" parameterType="com.grp.sptv.model.User">
+        INSERT INTO user (id, name) VALUES (#{id}, #{name})
+    </insert>
+    <update id="updateUsername">
+        UPDATE users
+        SET name = #{name}
+        WHERE id = #{id}
+    </update>
+    <update id="updatePassword">
+        UPDATE users
+        SET password = #{password}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectUser" resultType="com.grp.sptv.model.User">
+        SELECT * FROM user WHERE id = #{id}
+    </select>
+
+    <insert id="upload" parameterType="com.grp.sptv.model.Suggestion">
+        INSERT INTO suggestion (name, email, suggestion)
+        VALUES (#{name}, #{email}, #{suggestion})
+    </insert>
+
+    <select id="login" resultType="com.grp.sptv.model.User">
+        SELECT *
+        FROM users
+        WHERE BINARY sn = #{sn}
+        AND BINARY password = #{password}
+    </select>
+    <select id="findAllUsers" resultType="com.grp.sptv.model.User">
+        select * from users
+    </select>
+    <select id="findThisUser" resultType="com.grp.sptv.model.User">
+        SELECT *
+        FROM users
+        WHERE sn = #{sn}
+        AND password = #{password}
+    </select>
+    <select id="getUserId" resultType="java.lang.Integer">
+        SELECT id
+        FROM users
+        WHERE password = #{password}
+    </select>
+    <insert id="register" parameterType="com.grp.sptv.model.User">
+        INSERT INTO users (name, sn, password, role)
+        VALUES (#{name}, #{sn}, #{password}, #{role})
+    </insert>
+
+</mapper>
